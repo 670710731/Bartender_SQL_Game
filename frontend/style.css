@@ -1,0 +1,90 @@
+/* ---------- ฉากเกม 16:9 ย่อ/ขยายตามหน้าจอ ---------- */
+:root {
+  --outline-color: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #120a06;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+.stage {
+  position: relative;
+  width: min(100vw, 100vh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  container-type: inline-size;   /* ให้ใช้หน่วย cqw (เปอร์เซ็นต์ของความกว้างฉาก) ได้ */
+  user-select: none;
+}
+
+/* ---------- เลเยอร์ภาพ (ลำดับซ้อนด้วย z-index) ---------- */
+.layer {
+  position: absolute;
+  pointer-events: none;           /* ไม่ให้ภาพพื้นหลัง/ตัวละครบังการ hover ขวด */
+}
+
+.bg      { inset: 0; width: 100%; height: 100%; z-index: 1; }
+.shelf   { position: absolute; inset: 0; z-index: 2; }
+.bartender {
+  z-index: 3;
+  left: 58.6%;                    /* ปรับตำแหน่งตัวละครตรงนี้ */
+  top: 30%;
+  width: 22.7%;
+  height: auto;
+}
+.counter { inset: 0; width: 100%; height: 100%; z-index: 4; }
+
+/* ---------- ขวดบนชั้น ---------- */
+.bottle {
+  position: absolute;
+  left: var(--l);
+  top: var(--t);
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  --o: max(2px, 0.22cqw);         /* ความหนากรอบขาว */
+}
+
+.bottle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  /* กรอบขาวเริ่มต้น "โปร่งใส" เพื่อให้ transition เนียน */
+  filter:
+    drop-shadow(var(--o) 0 0 transparent)
+    drop-shadow(calc(var(--o) * -1) 0 0 transparent)
+    drop-shadow(0 var(--o) 0 transparent)
+    drop-shadow(0 calc(var(--o) * -1) 0 transparent);
+  transition: filter 0.12s ease-out;
+}
+
+/* hover (เมาส์) และ focus (คีย์บอร์ด Tab) แสดงกรอบขาวรอบขวด */
+.bottle:hover img,
+.bottle:focus-visible img {
+  filter:
+    drop-shadow(var(--o) 0 0 var(--outline-color))
+    drop-shadow(calc(var(--o) * -1) 0 0 var(--outline-color))
+    drop-shadow(0 var(--o) 0 var(--outline-color))
+    drop-shadow(0 calc(var(--o) * -1) 0 var(--outline-color));
+}
+
+.bottle:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle img { transition: none; }
+}

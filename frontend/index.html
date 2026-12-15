@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Bartender</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage" id="stage">
+
+    <!-- เลเยอร์ 1: ฉากหลังบาร์ (ชั้นวางว่าง) -->
+    <img class="layer bg" src="assets/bg/wall.jpg" alt="" draggable="false">
+
+    <!-- เลเยอร์ 2: ขวดบนชั้น (ตำแหน่งเป็น % ของฉาก จึงย่อ/ขยายตามหน้าจอ) -->
+    <div class="shelf" id="shelf">
+      <!-- ชั้นบน -->
+      <button class="bottle" type="button" data-keyword="SELECT" aria-label="SELECT"
+              style="--l:15.14%;--t:14.838%;--w:4.891%;--h:14.355%">
+        <img src="assets/bottles/select.png" alt="" draggable="false">
+      </button>
+      <button class="bottle" type="button" data-keyword="FROM" aria-label="FROM"
+              style="--l:28.843%;--t:16.218%;--w:3.571%;--h:14.355%">
+        <img src="assets/bottles/from.png" alt="" draggable="false">
+      </button>
+      <button class="bottle" type="button" data-keyword="JOIN" aria-label="JOIN"
+              style="--l:40.334%;--t:19.117%;--w:4.076%;--h:13.32%">
+        <img src="assets/bottles/join.png" alt="" draggable="false">
+      </button>
+
+      <!-- ชั้นกลาง -->
+      <button class="bottle" type="button" data-keyword="WHERE" aria-label="WHERE"
+              style="--l:10.675%;--t:34.3%;--w:3.649%;--h:17.598%">
+        <img src="assets/bottles/where.png" alt="" draggable="false">
+      </button>
+      <button class="bottle" type="button" data-keyword="AND" aria-label="AND"
+              style="--l:20.031%;--t:37.543%;--w:3.649%;--h:14.838%">
+        <img src="assets/bottles/and.png" alt="" draggable="false">
+      </button>
+      <button class="bottle" type="button" data-keyword="OR" aria-label="OR"
+              style="--l:28.921%;--t:37.681%;--w:3.571%;--h:14.217%">
+        <img src="assets/bottles/or.png" alt="" draggable="false">
+      </button>
+      <button class="bottle" type="button" data-keyword="LIKE" aria-label="LIKE"
+              style="--l:37.267%;--t:37.888%;--w:3.688%;--h:14.493%">
+        <img src="assets/bottles/like.png" alt="" draggable="false">
+      </button>
+      <button class="bottle" type="button" data-keyword="IN" aria-label="IN"
+              style="--l:45.613%;--t:37.06%;--w:3.106%;--h:15.252%">
+        <img src="assets/bottles/in.png" alt="" draggable="false">
+      </button>
+
+      <!-- ชั้นล่าง -->
+      <button class="bottle" type="button" data-keyword="ORDER BY" aria-label="ORDER BY"
+              style="--l:8.89%;--t:58.592%;--w:4.037%;--h:15.459%">
+        <img src="assets/bottles/orderby.png" alt="" draggable="false">
+      </button>
+      <button class="bottle" type="button" data-keyword="ASC" aria-label="ASC"
+              style="--l:15.877%;--t:58.868%;--w:3.649%;--h:13.458%">
+        <img src="assets/bottles/asc.png" alt="" draggable="false">
+      </button>
+      <button class="bottle" type="button" data-keyword="DESC" aria-label="DESC"
+              style="--l:21.894%;--t:59.213%;--w:4.231%;--h:12.56%">
+        <img src="assets/bottles/desc.png" alt="" draggable="false">
+      </button>
+      <button class="bottle" type="button" data-keyword="GROUP BY" aria-label="GROUP BY"
+              style="--l:28.882%;--t:57.626%;--w:3.727%;--h:13.665%">
+        <img src="assets/bottles/groupby.png" alt="" draggable="false">
+      </button>
+      <button class="bottle" type="button" data-keyword="COUNT()" aria-label="COUNT()"
+              style="--l:35.287%;--t:58.109%;--w:3.766%;--h:12.836%">
+        <img src="assets/bottles/count.png" alt="" draggable="false">
+      </button>
+      <button class="bottle" type="button" data-keyword="AVG()" aria-label="AVG()"
+              style="--l:41.11%;--t:60.179%;--w:3.96%;--h:10.214%">
+        <img src="assets/bottles/avg.png" alt="" draggable="false">
+      </button>
+      <button class="bottle" type="button" data-keyword="LIMIT" aria-label="LIMIT"
+              style="--l:46.894%;--t:60.248%;--w:3.727%;--h:9.386%">
+        <img src="assets/bottles/limit.png" alt="" draggable="false">
+      </button>
+    </div>
+
+    <!-- เลเยอร์ 3: ตัวละครบาร์เทนเดอร์ -->
+    <img class="layer bartender" src="assets/characters/bartender.png" alt="บาร์เทนเดอร์" draggable="false">
+
+    <!-- เลเยอร์ 4: เคาน์เตอร์ (ทับขาตัวละคร ทำให้ดูเหมือนยืนอยู่หลังเคาน์เตอร์) -->
+    <img class="layer counter" src="assets/bg/counter.png" alt="" draggable="false">
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
